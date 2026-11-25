@@ -1,0 +1,26 @@
+{
+	"_comment": "Everything unlocks from lifetime rescues (need = animals in the sanctuary). Nothing is bought. rooms = sanctuary rooms, moods = animal animations, districts = where runs take place, outfits = the climber's look.",
+	"animals": [
+		{"id": "cat", "name": "Cat", "plural": "cats", "coats": ["F2A65A", "8D8F9B", "FBF4E6", "3F3A45"]},
+		{"id": "dog", "name": "Dog", "plural": "dogs", "coats": ["C98B5B", "F3D9A4", "6B4A3A", "FBF4E6"]}
+	],
+	"rooms": [
+		{"id": "room_den", "name": "The Den", "need": 0, "wall": "F3E3C3", "floor": "C99B6B", "text": "A dry room with a rug. It is a start."},
+		{"id": "room_porch", "name": "Sun Porch", "need": 6, "wall": "CDE9F2", "floor": "9BC18A", "text": "Big windows and warm floorboards."},
+		{"id": "room_roof", "name": "Roof Garden", "need": 18, "wall": "9FD3F0", "floor": "7FB069", "text": "Planters, a view, and room to run."}
+	],
+	"moods": [
+		{"id": "mood_idle", "name": "Settling in", "need": 0, "text": "Animals sit, look around and wag."},
+		{"id": "mood_play", "name": "Play time", "need": 10, "text": "Animals chase a ball around the room."},
+		{"id": "mood_nap", "name": "Nap pile", "need": 24, "text": "Everyone curls up together."}
+	],
+	"districts": [
+		{"id": "district_brick", "name": "Brickwork Row", "need": 0, "wall": "3E5878", "wall_alt": "45618A", "trim": "FBF4E6", "window": "FFCB6E", "sky": "324B67"},
+		{"id": "district_harbor", "name": "Harbor Heights", "need": 14, "wall": "4A5C6A", "wall_alt": "55697A", "trim": "E9F3F5", "window": "9AE3F5", "sky": "2B3F55"}
+	],
+	"outfits": [
+		{"id": "outfit_slicker", "name": "Yellow Slicker", "need": 0, "coat": "FFCB6E", "hat": "FFCB6E", "boots": "324B67"},
+		{"id": "outfit_parka", "name": "Red Parka", "need": 4, "coat": "E8604A", "hat": "FBF4E6", "boots": "3B2A2A"},
+		{"id": "outfit_night", "name": "Night Shift", "need": 12, "coat": "5D6FD6", "hat": "FFCB6E", "boots": "1F2A44"}
+	]
+}

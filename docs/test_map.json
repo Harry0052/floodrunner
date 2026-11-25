@@ -1,0 +1,48 @@
+{
+	"title": "Floodrunner",
+	"sweeps": [
+		{"label": "Climb sweep (every pooled building, 600 m each, water at full speed)", "file": "docs/tower_report.txt", "prefixes": ["BUILDINGS:"], "ok_pattern": "\\b0 failures"}
+	],
+	"blueprint": [
+		{"id": "T01", "text": "Player jump buffer works near ledge.",
+			"tests": ["test_climb.gd::test_t01_jump_buffer_works_near_a_ledge", "test_climb.gd::test_t01_coyote_time_allows_a_jump_just_past_the_edge"],
+			"bot": ["a jump pressed just before touchdown fires on landing"]},
+		{"id": "T02", "text": "Rescue triggers once.",
+			"tests": ["test_climb.gd::test_t02_rescue_triggers_once"], "bot": ["touching it rescues it exactly once (T02)"]},
+		{"id": "T03", "text": "Water rise pauses during menu.",
+			"tests": ["test_flow.gd::test_full_screen_flow_and_state_machine", "test_climb.gd::test_water_rises_only_while_the_run_is_stepped_and_drowns_after_1_5_seconds"],
+			"bot": ["the water does not rise while the pause menu is open (T03)"]},
+		{"id": "T04", "text": "Retry restores stage.",
+			"tests": ["test_climb.gd::test_t04_retry_restores_the_stage", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["retry starts on the lobby floor with nothing carried", "every animal is waiting again"]},
+		{"id": "T05", "text": "No generated dead-end.",
+			"tests": ["test_tower.gd::test_t05_every_section_has_a_jumpable_route", "test_tower.gd::test_t05_sections_join_up_in_every_order", "test_tower.gd::test_t05_the_reference_climber_never_meets_a_dead_end"]},
+		{"id": "T06", "text": "Animal persists exactly once after fail.",
+			"tests": ["test_progress.gd::test_t06_animals_persist_exactly_once_after_a_failed_run", "test_progress.gd::test_t06_animals_survive_the_app_being_closed_mid_run", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["every carried animal reached the sanctuary exactly once after the failed run (T06)"]}
+	],
+	"matrix": [
+		{"case": "Cold start", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["home shows a PLAY button"]},
+		{"case": "First tutorial", "bot": ["first run starts in TUTORIAL state", "finishing the lobby hands over to PLAYING", "tutorial completion is saved"]},
+		{"case": "Interruption / phone call", "how": "Simulated: the OS 'application paused' notification is sent mid-run. A real call needs a device.", "bot": ["backgrounding the app pauses the run"]},
+		{"case": "App background then resume", "bot": ["backgrounding the app pauses the run", "save is flushed on background"], "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Rapid double tapping", "how": "Repeated jump presses can only buffer one jump; random presses are part of the stress test and the soak.", "tests": ["test_climb.gd::test_t01_jump_buffer_works_near_a_ledge", "test_climb.gd::test_random_input_stress_keeps_every_invariant"], "soak": true},
+		{"case": "Swipe off-screen", "how": "The soak drags touches past the bottom edge of the screen.", "soak": true, "bot": ["sliding onto the left arrow turns round"]},
+		{"case": "Orientation / aspect mismatch", "how": "Portrait is locked in the project settings; layouts are checked from 9:16 phones to a 3:4 tablet. Rotating a real device is in the manual plan.", "sizes": 4},
+		{"case": "30 fps vs 60 fps", "tests": ["test_climb.gd::test_frame_rate_independence_30_vs_60_fps"]},
+		{"case": "Mute and reduced motion", "tests": ["test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion"], "bot": ["reduce-motion toggle switches on", "dragging the SFX slider lowers the volume"]},
+		{"case": "No connectivity", "how": "No script uses a network API and the Android export requests no network permission; every check here ran offline.", "tests": ["test_kit.gd::test_game_needs_no_network"]},
+		{"case": "Invalid save file", "tests": ["test_save_store.gd::test_corrupt_main_file_recovers_from_backup", "test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing", "test_save_store.gd::test_invalid_fields_are_repaired_field_by_field", "test_progress.gd::test_sanitize_repairs_bad_save_data"]},
+		{"case": "Full replay / reset", "tests": ["test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings", "test_climb.gd::test_t04_retry_restores_the_stage"], "bot": ["confirming starts a fresh climb"]},
+		{"case": "Completion twice in one frame", "tests": ["test_progress.gd::test_t06_animals_persist_exactly_once_after_a_failed_run", "test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["the sanctuary still holds the same animals (nothing banked twice)"]},
+		{"case": "Launch on small screen", "bot_label": "360x640"},
+		{"case": "Larger text", "large_text": true, "tests": ["test_kit.gd::test_larger_text_scales_fonts"]}
+	],
+	"not_tested": [
+		"Play on a physical phone or tablet: two-thumb reach and comfort, real frame rate, heat and battery, real notches. The play-throughs use scripted touches on a software renderer.",
+		"Sound by ear. Levels, lengths and the loop seam were checked numerically only.",
+		"iOS export (needs macOS and Xcode) and release-signed Android builds.",
+		"The web build was exported but not opened in a browser for this report.",
+		"Device rotation, incoming calls and low-memory kills on real hardware (the app-pause path was simulated)."
+	]
+}

@@ -1,0 +1,7 @@
+Floodrunner - climb sweep
+4.7.2-stable (official), 2026-11-25T22:52:51
+Every pooled building (40 seeds) is climbed for 40 sections (600 m) by the reference climber,
+which follows each section's authored route with the water rising at full speed behind it.
+
+BUILDINGS: 40 climbed, 0 failures, closest the water came: median 300 px / worst 300 px, 1600 animals rescued on the way, 265 s per building
+sweep 28 s

@@ -1,0 +1,77 @@
+{
+	"_comment": "Authored building sections. x runs 0-390 across the building, h is the height above the section's base (0-750). Platforms are one-way ledges [x0, x1, h]; kind is only for drawing (floor, balcony, awning, ledge, rung, plank). move = a platform sliding left-right {amp, period}. route = the platforms of the guaranteed climb, bottom to top (tests prove every step is jumpable and that sections join up). Every section starts with a platform covering x 110-280 at h 0 and ends with one covering x 150-240 at h 675, so any two sections stack. Animals stand on a platform; hazards are live wires [x0, x1, h] lying on a platform at height h.",
+	"start": "lobby",
+	"pool": ["balconies", "fire_escape", "sliders"],
+	"sections": {
+		"lobby": {
+			"platforms": [
+				{"id": "ground", "kind": "floor", "span": [14, 376], "h": 0},
+				{"id": "a1", "kind": "awning", "span": [30, 170], "h": 75},
+				{"id": "f1", "kind": "floor", "span": [14, 220], "h": 150},
+				{"id": "a2", "kind": "ledge", "span": [230, 340], "h": 225},
+				{"id": "f2", "kind": "floor", "span": [180, 376], "h": 300},
+				{"id": "a3", "kind": "awning", "span": [60, 170], "h": 375},
+				{"id": "f3", "kind": "floor", "span": [14, 200], "h": 450},
+				{"id": "a4", "kind": "ledge", "span": [210, 300], "h": 525},
+				{"id": "f4", "kind": "floor", "span": [200, 376], "h": 600},
+				{"id": "top", "kind": "plank", "span": [150, 240], "h": 675}
+			],
+			"route": ["ground", "a1", "f1", "a2", "f2", "a3", "f3", "a4", "f4", "top"],
+			"animals": [{"kind": "cat", "on": "f2", "x": 335}],
+			"hazards": []
+		},
+		"balconies": {
+			"platforms": [
+				{"id": "base", "kind": "floor", "span": [100, 290], "h": 0},
+				{"id": "b1", "kind": "balcony", "span": [220, 350], "h": 85},
+				{"id": "b2", "kind": "awning", "span": [60, 200], "h": 170},
+				{"id": "b3", "kind": "balcony", "span": [14, 120], "h": 255},
+				{"id": "b4", "kind": "floor", "span": [130, 260], "h": 340},
+				{"id": "b5", "kind": "balcony", "span": [250, 376], "h": 425},
+				{"id": "b6", "kind": "awning", "span": [110, 230], "h": 510},
+				{"id": "b7", "kind": "balcony", "span": [14, 130], "h": 595},
+				{"id": "top", "kind": "plank", "span": [150, 240], "h": 675},
+				{"id": "side", "kind": "balcony", "span": [282, 376], "h": 595}
+			],
+			"route": ["base", "b1", "b2", "b3", "b4", "b5", "b6", "b7", "top"],
+			"animals": [{"kind": "dog", "on": "b5", "x": 348}, {"kind": "cat", "on": "side", "x": 340}],
+			"hazards": [{"on": "b4", "span": [228, 260]}]
+		},
+		"fire_escape": {
+			"platforms": [
+				{"id": "base", "kind": "floor", "span": [110, 280], "h": 0},
+				{"id": "l0", "kind": "ledge", "span": [280, 376], "h": 70},
+				{"id": "r1", "kind": "rung", "span": [300, 352], "h": 130},
+				{"id": "r2", "kind": "rung", "span": [300, 352], "h": 190},
+				{"id": "f1", "kind": "balcony", "span": [200, 376], "h": 250},
+				{"id": "a1", "kind": "awning", "span": [90, 190], "h": 320},
+				{"id": "r3", "kind": "rung", "span": [30, 82], "h": 380},
+				{"id": "r4", "kind": "rung", "span": [30, 82], "h": 440},
+				{"id": "f2", "kind": "balcony", "span": [14, 190], "h": 500},
+				{"id": "l1", "kind": "ledge", "span": [200, 300], "h": 585},
+				{"id": "top", "kind": "plank", "span": [150, 240], "h": 675},
+				{"id": "side", "kind": "ledge", "span": [14, 100], "h": 585}
+			],
+			"route": ["base", "l0", "r1", "r2", "f1", "a1", "r3", "r4", "f2", "l1", "top"],
+			"animals": [{"kind": "cat", "on": "f1", "x": 236}, {"kind": "dog", "on": "side", "x": 52}],
+			"hazards": [{"on": "f2", "span": [150, 190]}]
+		},
+		"sliders": {
+			"platforms": [
+				{"id": "base", "kind": "floor", "span": [110, 280], "h": 0},
+				{"id": "m1", "kind": "plank", "span": [150, 240], "h": 85, "move": {"amp": 90, "period": 4.2}},
+				{"id": "s1", "kind": "balcony", "span": [14, 110], "h": 170},
+				{"id": "s1b", "kind": "balcony", "span": [280, 376], "h": 170},
+				{"id": "m2", "kind": "plank", "span": [153, 237], "h": 255, "move": {"amp": 100, "period": 3.6}},
+				{"id": "f1", "kind": "floor", "span": [140, 250], "h": 340},
+				{"id": "s2", "kind": "balcony", "span": [14, 120], "h": 425},
+				{"id": "m3", "kind": "plank", "span": [155, 235], "h": 510, "move": {"amp": 80, "period": 3.2}},
+				{"id": "s3", "kind": "balcony", "span": [240, 376], "h": 595},
+				{"id": "top", "kind": "plank", "span": [150, 240], "h": 675}
+			],
+			"route": ["base", "m1", "s1", "m2", "f1", "s2", "m3", "s3", "top"],
+			"animals": [{"kind": "cat", "on": "s1b", "x": 340}, {"kind": "dog", "on": "s3", "x": 345}],
+			"hazards": [{"on": "f1", "span": [140, 168]}]
+		}
+	}
+}
