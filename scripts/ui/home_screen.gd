@@ -38,10 +38,11 @@ func _enter() -> void:
 	top.add_child(settings)
 
 	col.add_child(UI.spacer(false, Vector2(0, 14)))
-	var t1 := UI.title("FLOOD", 66, Pal.AQUA)
+	# the logo keeps its size with "Larger text" (it is big already) and shrinks to fit a narrow screen
+	var t1 := UI.fit(UI.title("FLOOD", 66.0 / UI.text_scale, Pal.AQUA))
 	_outlined(t1)
 	col.add_child(t1)
-	var t2 := UI.title("RUNNER", 54, Pal.GOLD)
+	var t2 := UI.fit(UI.title("RUNNER", 54.0 / UI.text_scale, Pal.GOLD))
 	_outlined(t2)
 	col.add_child(t2)
 	var tag := UI.label("Climb fast. Leave no one behind.", 17, Pal.CREAM, true)
